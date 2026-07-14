@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elige e Imprime tu Jet</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/build/three.module.js",
+    "three/addons/": "./vendor/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <h1>Elige e Imprime tu Jet</h1>
+  <p>Elige tu jet basado en la cantidad de pasajeros, autonomía y tamaño, y luego baja el reporte e imprímelo en una impresora 3D para tenerlo en casa.</p>
+</header>
+
+<main>
+  <section id="form-section" class="card">
+    <h2>¡Elige tu jet!</h2>
+    <form id="jet-form">
+      <label>
+        Pasajeros
+        <input type="number" id="pasajeros" min="5" max="19" value="8" required>
+      </label>
+
+      <label>
+        Tamaño de jet
+        <select id="tamano" required>
+          <option value="Ligero">Ligero</option>
+          <option value="Super mediano">Super mediano</option>
+          <option value="Grande">Grande</option>
+          <option value="Ultra largo alcance">Ultra largo alcance</option>
+        </select>
+      </label>
+
+      <label>
+        Autonomía deseada (horas de vuelo sin escalas)
+        <input type="number" id="horas" min="1" max="20" step="0.5" value="5" required>
+      </label>
+
+      <button type="submit">Buscar mi jet</button>
+    </form>
+  </section>
+
+  <section id="results-section" class="card hidden">
+    <h2>Tus 3 opciones más cercanas</h2>
+    <p id="warning-banner" class="warning hidden"></p>
+    <div id="results-cards" class="cards"></div>
+  </section>
+
+  <section id="report-section" class="card hidden">
+    <h2 id="report-title"></h2>
+    <div id="visor-3d" class="visor"></div>
+    <div id="report-body"></div>
+  </section>
+</main>
+
+<script src="app.js" type="module"></script>
+</body>
+</html>
